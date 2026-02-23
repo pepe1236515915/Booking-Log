@@ -1,14 +1,20 @@
-// src/bookings/bookings.module.ts
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { BookingsService } from './bookings.service';
 import { BookingsController } from './bookings.controller';
-import { Booking, BookingSchema } from './schemas/booking.schema'; // <-- นำเข้า Schema ที่เราสร้างไว้
+import { BookingsService } from './bookings.service';
+import { Booking, BookingSchema } from './schemas/booking.schema';
+import { LogsModule } from '../logs/logs.module';
+
+// 1. นำเข้า Room กับ RoomSchema (เช็ค path ให้ตรงกับโฟลเดอร์ rooms ของคุณนะครับ)
+import { Room, RoomSchema } from '../rooms/schemas/room.schema';
 
 @Module({
   imports: [
-    // บอก NestJS ให้รู้จักและสร้าง Table (Collection) ที่ชื่อว่า Booking
-    MongooseModule.forFeature([{ name: Booking.name, schema: BookingSchema }]),
+    MongooseModule.forFeature([
+      { name: Booking.name, schema: BookingSchema },
+      { name: Room.name, schema: RoomSchema } // <--- 2. จดทะเบียน RoomModel ให้ตึก Bookings รู้จัก
+    ]),
+    LogsModule,
   ],
   controllers: [BookingsController],
   providers: [BookingsService],
